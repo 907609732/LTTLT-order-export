@@ -16,7 +16,7 @@ npx wrangler kv namespace create TELEMETRY
 
 # 3. 把 id 填到 wrangler.toml 的 `id = "..."` 处
 
-# 4. （可选）设置统计页访问密钥，防止他人查看统计
+# 4. 设置统计页访问密钥；不设置时 /stats 会直接返回 503
 npx wrangler secret put ADMIN_TOKEN
 
 # 5. 部署
@@ -41,4 +41,5 @@ export const TELEMETRY_ENDPOINT = 'https://wucheng-telemetry.xxx.workers.dev/rep
 https://<你的worker>/stats?days=30&token=<ADMIN_TOKEN>
 ```
 
+未配置 `ADMIN_TOKEN` 时该接口返回 503；密钥比较使用定长摘要，避免时序差异。
 返回最近 N 天每天的日活（`dau` 数组）和累计使用次数（`totalLaunches`）。
