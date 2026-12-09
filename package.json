@@ -63,10 +63,6 @@
         "to": "mcp"
       },
       {
-        "from": "docs/LOCAL_AI.md",
-        "to": "mcp/LOCAL_AI.md"
-      },
-      {
         "from": "node_modules/@modelcontextprotocol/sdk/LICENSE",
         "to": "mcp/MCP-SDK-LICENSE"
       },

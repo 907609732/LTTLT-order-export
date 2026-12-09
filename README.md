@@ -12,7 +12,7 @@
 
 **[本机 AI 调用](#本机-ai-调用)** · Codex 可在本机管理采集任务并导出 Excel / CSV。
 
-**简体中文** · [English](docs/README.en.md)
+**简体中文**
 
 [![Release](https://img.shields.io/github/v/release/907609732/lingtu-order-export?color=0071e3&label=Release)](https://github.com/907609732/lingtu-order-export/releases/latest)
 [![Windows build](https://github.com/907609732/lingtu-order-export/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/907609732/lingtu-order-export/actions/workflows/build.yml)
@@ -28,7 +28,14 @@
 
 ## 本机 AI 调用
 
-支持 Codex 通过本地 API + MCP 查询任务、开始/暂停/继续采集和导出 Excel/CSV。见 [接入说明](docs/LOCAL_AI.md)。
+支持 Codex 通过本地 API + MCP 查询任务、开始/暂停/继续采集和导出 Excel/CSV。接口只监听 `127.0.0.1` 的随机端口，密钥每次启动重建；启动软件后执行（路径替换为你的安装目录）：
+
+```powershell
+codex mcp add lingtu-order-export -- node "C:\软件目录\resources\mcp\server.mjs"
+codex mcp get lingtu-order-export
+```
+
+重新打开 Codex 会话生效，软件需保持运行。
 
 ## 灵兔电商 AI 溯源套件
 
@@ -44,7 +51,7 @@
 
 ## 产品预览
 
-![订单采集与导出](docs/screenshots/01-export.png)
+![订单采集与导出](website/assets/screenshots/01-export.png)
 
 <p align="center"><sub>截图使用合成演示数据，来自较早版本，部分界面名称与当前版本不同。</sub></p>
 
@@ -96,7 +103,7 @@
 
 | 订单明细与筛选 | 历史任务管理 |
 | --- | --- |
-| ![订单明细](docs/screenshots/05-order-table.png) | ![历史任务](docs/screenshots/04-history.png) |
+| ![订单明细](website/assets/screenshots/05-order-table.png) | ![历史任务](website/assets/screenshots/04-history.png) |
 
 ## 数据与网络连接
 

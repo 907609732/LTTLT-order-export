@@ -10,7 +10,7 @@ import { resolve, join } from 'node:path'
 
 // 测试数据放在系统临时目录；截图不展示真实路径，保存目录使用中性演示路径。
 const root = join(tmpdir(), 'lingtu-readme-shots')
-const shots = resolve('docs/screenshots')
+const shots = resolve('website/assets/screenshots')
 await mkdir(root, { recursive: true })
 await mkdir(shots, { recursive: true })
 
